@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict dbwdcpKfElERcwXsaDGSLc3DJaka6UADxX2UIDZHlDHR65G7TPL3NGIuBz62tDy
+\restrict 0kL1i6s50dgfHjrc1TvSUf9jZNOvdSahFl6ZHfRMO9uBH9Nh8Hs0zTTGYfREjWN
 
 -- Dumped from database version 16.11 (Debian 16.11-1.pgdg13+1)
 -- Dumped by pg_dump version 16.11 (Debian 16.11-1.pgdg13+1)
@@ -62237,6 +62237,8 @@ COPY public.bus_bus (id, create_uid, write_uid, channel, message, create_date, w
 23	2	2	["infratec","broadcast"]	{"type":"bundle_changed","payload":{"server_version":"18.0-20261112"}}	2026-11-18 04:04:58.166194	2026-11-18 04:04:58.166194
 24	2	2	["infratec","broadcast"]	{"type":"bundle_changed","payload":{"server_version":"18.0-20261112"}}	2026-11-18 04:04:58.157254	2026-11-18 04:04:58.157254
 25	2	2	["infratec","res.partner",3,"presence"]	{"type":"bus.bus/im_status_updated","payload":{"presence_status":"online","im_status":"online","partner_id":3}}	2026-11-18 04:05:03.965273	2026-11-18 04:05:03.965273
+26	2	2	["infratec","res.partner",3,"presence"]	{"type":"bus.bus/im_status_updated","payload":{"presence_status":"away","im_status":"away","partner_id":3}}	2026-11-18 04:35:16.140229	2026-11-18 04:35:16.140229
+27	2	2	["infratec","res.partner",3,"presence"]	{"type":"bus.bus/im_status_updated","payload":{"presence_status":"offline","im_status":"offline","partner_id":3}}	2026-11-18 04:59:00.833329	2026-11-18 04:59:00.833329
 \.
 
 
@@ -62245,7 +62247,7 @@ COPY public.bus_bus (id, create_uid, write_uid, channel, message, create_date, w
 --
 
 COPY public.bus_presence (id, user_id, status, last_poll, last_presence, guest_id) FROM stdin;
-1	2	online	2026-11-18 04:05:03	2026-11-18 04:05:01.458	\N
+1	2	offline	2026-11-18 04:35:16	2026-11-18 04:05:15.794	\N
 \.
 
 
@@ -107676,6 +107678,8 @@ COPY public.res_currency_rate (id, currency_id, company_id, create_uid, write_ui
 
 COPY public.res_device_log (id, user_id, create_uid, write_uid, session_identifier, platform, browser, ip_address, country, city, device_type, revoked, first_activity, last_activity, create_date, write_date) FROM stdin;
 1	2	\N	\N	jaJt7qDjfA4eT9NRMTJickDfLBW0Xm6yBPkYEF_qCM	windows	firefox	172.26.0.1	\N	\N	computer	f	2026-11-18 03:11:36	2026-11-18 03:11:36	\N	\N
+2	2	\N	\N	jaJt7qDjfA4eT9NRMTJickDfLBW0Xm6yBPkYEF_qCM	windows	firefox	172.26.0.1	\N	\N	computer	f	2026-11-18 03:11:36	2026-11-18 04:35:06	\N	\N
+3	2	\N	\N	jaJt7qDjfA4eT9NRMTJickDfLBW0Xm6yBPkYEF_qCM	windows	firefox	172.26.0.1	\N	\N	computer	f	2026-11-18 03:11:36	2026-11-18 04:35:16	\N	\N
 \.
 
 
@@ -109954,7 +109958,7 @@ SELECT pg_catalog.setval('public.base_registry_signaling', 5, true);
 -- Name: bus_bus_id_seq; Type: SEQUENCE SET; Schema: public; Owner: odoo
 --
 
-SELECT pg_catalog.setval('public.bus_bus_id_seq', 25, true);
+SELECT pg_catalog.setval('public.bus_bus_id_seq', 27, true);
 
 
 --
@@ -111270,7 +111274,7 @@ SELECT pg_catalog.setval('public.res_currency_rate_id_seq', 1, false);
 -- Name: res_device_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: odoo
 --
 
-SELECT pg_catalog.setval('public.res_device_log_id_seq', 1, true);
+SELECT pg_catalog.setval('public.res_device_log_id_seq', 3, true);
 
 
 --
@@ -136318,5 +136322,5 @@ GRANT ALL ON SCHEMA public TO PUBLIC;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict dbwdcpKfElERcwXsaDGSLc3DJaka6UADxX2UIDZHlDHR65G7TPL3NGIuBz62tDy
+\unrestrict 0kL1i6s50dgfHjrc1TvSUf9jZNOvdSahFl6ZHfRMO9uBH9Nh8Hs0zTTGYfREjWN
 
