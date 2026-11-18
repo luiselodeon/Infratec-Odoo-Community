@@ -1,0 +1,70 @@
+<!-- context-sync
+last_synced_commit: 587224ef4d376e442f57ebe416168b9a15ba4fac
+last_synced_at: 2026-11-18T04:42:36+00:00
+generated_by: context-architect-gemini
+-->
+# Scratchpad - Infratec Odoo Community
+
+Living architecture notes for Gemini and humans. Updated on every structural change (see "Context maintenance" in `GEMINI.md`). Keep under ~200 lines; push detail into `standards/` or scoped `GEMINI.md` files.
+
+## System overview
+Local containerized ERP workspace for **Infratech Soluciones (Infratec)** (Universidad Anáhuac Querétaro — *Implementación de Sistemas Integrados*). Supports sales, installation, and preventive/corrective maintenance of HVAC, electrical, and industrial machinery across three revenue streams: equipment sales, on-site labor, and spare parts. While the original functional evaluation ran on Odoo Online (Enterprise), this repository provides a free **Odoo 18 Community Edition** stack to build and version equivalent modules and seed data locally.
+
+## Stack
+- Runtime / ERP: Odoo 18.0 Community Edition (Docker image `odoo:18.0`, Python + XML + CSV addons)
+- Database: PostgreSQL 16 (Docker image `postgres:16`, DB `infratec`, user `odoo`)
+- Containerization: Docker Compose (`docker-compose.yml`) with named volumes `odoo-web-data` and `odoo-db-data`
+- Tooling / automation: local `.git/hooks/pre-commit` SQL dump hook, `save-db.sh`, `.gitattributes` LF normalization (no CI or linter configured yet)
+
+## Module map
+| Path | Responsibility | Depends on | Notes |
+|---|---|---|---|
+| `addons/` | Custom Odoo 18 modules and Seed Modules | `web` container, `db` | Scoped `addons/GEMINI.md`; currently empty |
+| `config/` | Odoo server config (`config/odoo.conf`) | `docker-compose.yml` | Rule `.gemini/rules/docker-and-config.md` |
+| `db_dump/` | Shared PostgreSQL snapshot (`db_dump/init.sql`) | `db` container | ~20.6 MB generated file; rule `.gemini/rules/database-dump.md` |
+| `info/` | ERP evaluation report and `info/hallazgos.md` | none | Static functional reference (moved from root) |
+| `save-db.sh` | One-command DB dump + Git commit/push script | `db` container, Git | Rule `.gemini/rules/shell-scripts.md`; has known DB name bug |
+| `bitacora.md` | Human-readable DB modification log | none | Update on persistent DB changes |
+
+## Data flow & contracts
+End-to-end ERP business flow targeted by Infratec:
+```text
+Client -> Ticket / Request -> Diagnosis -> Quotation -> Technician Assignment -> On-site Visit -> Spare Parts -> Service Closure -> Invoicing (CFDI 4.0)
+```
+
+Two synchronization paths into PostgreSQL:
+```text
+Standard apps (Odoo Web UI)  --> PostgreSQL volume (odoo-db-data) --[pg_dump / save-db.sh]--> db_dump/init.sql --> Git
+Custom modules (addons/)     --[odoo -i / -u]--> PostgreSQL       --[pre-commit / pg_dump]--> db_dump/init.sql + addons/ --> Git
+```
+
+## Entry points
+- `docker-compose.yml` - Starts `web` (`http://localhost:8069`) and `db` (PostgreSQL 16, auto-loads `db_dump/init.sql` on fresh volume)
+- `config/odoo.conf` - Configures extra addons path (/mnt/extra-addons), DB connection host/port/user, and master password key
+- `.git/hooks/pre-commit` - Auto-exports `db_dump/init.sql` when `db` is running and Git has staged changes
+- `README.md` - Primary setup, Docker-Git workflow, and Seed Module reference
+- `info/hallazgos.md` - Detailed modules, fields, sample data, and Enterprise-vs-Community gaps
+
+## Key decisions
+- **Odoo 18 conventions & Spanish docs** (2026-11-17) - PEP 8 / OCA layout in `addons/`, minimal non-obvious comments, Spanish user-facing strings/docs (`standards/code-style.md`).
+- **Practical Docker verification** (2026-11-17) - Verify `-i` / `-u` cleanly inside Docker; write `TransactionCase` tests for critical logic (`standards/testing.md`).
+- **Security boundaries** (2026-11-17) - Never copy credential values into context files; require `ir.model.access.csv` per custom model; ask before adding third-party/OCA addons (`standards/security.md`).
+- **DB snapshot & seed discipline** (2026-11-17) - Never hand-edit `db_dump/init.sql`, default to `noupdate="1"` in seed XML, log changes in `bitacora.md` (`standards/database-and-orm.md`).
+- **Workflow & autonomy** (2026-11-17) - Conventional Commits in Spanish; ask before `git push`, `docker compose down -v`, or adding external modules (`standards/git-and-workflow.md`).
+- **Context files in English, `scratchpad.md` committed** (2026-11-17) - Chosen for token efficiency and team sharing.
+
+## Hazards & gotchas
+- **`save-db.sh` database name bug:** line 6 still passes `-d odoo_escolar` instead of `-d infratec` and will fail until updated.
+- **`README.md` stale doc links:** top-level links in `README.md` still point to root filenames instead of `info/hallazgos.md` and the report inside `info/` (files were moved into `info/` in the working tree).
+- **Empty `git status` after UI changes:** Git does not watch Docker volumes (`odoo-db-data`, `odoo-web-data`), and `.git/hooks/pre-commit` only triggers when at least one file is already staged. Export `db_dump/init.sql` first.
+- **Enterprise vs. Community gap:** Odoo 18 Community omits native Odoo Studio, Helpdesk, Planning / Field Service, and Enterprise Accounting evaluated in `info/hallazgos.md`; replicating them requires custom modules in `addons/` or approved OCA modules.
+- **Local dev credentials in tracked files:** `docker-compose.yml`, `config/odoo.conf`, and `README.md` contain academic local credentials (`POSTGRES_PASSWORD`, `PASSWORD`, `admin_passwd`, `db_password`). Do not copy values into context files or reuse them in production.
+- **No Odoo module file-type rule yet:** `addons/` is currently empty, so module-file globs would be stale. Create and wire an Odoo module rule inside `.gemini/rules/` once the first Python or XML module lands in `addons/`.
+
+## Open questions / assumptions
+- No custom HTTP or REST API exists yet (API design standard intentionally omitted; add via SYNC if custom controllers are introduced).
+- Decide whether to fix `save-db.sh` (`odoo_escolar` -> `infratec`), update `README.md` links to `info/`, and add a root `.gitignore` (for local Gemini env files, Python caches, etc.).
+
+## Change log
+<!-- newest first; keep ~15 entries, fold older ones into "Earlier history" -->
+- 2026-11-17: Initial Gemini context architecture created (`GEMINI.md`, `addons/GEMINI.md`, 5 standards, 3 wired rules, `scratchpad.md`).
