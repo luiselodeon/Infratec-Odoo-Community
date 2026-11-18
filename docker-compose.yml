@@ -1,0 +1,30 @@
+services:
+  web:
+    image: odoo:18.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo_pass_escolar
+
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=infratec
+      - POSTGRES_PASSWORD=odoo_pass_escolar
+      - POSTGRES_USER=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data/pgdata
+      - ./db_dump/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  odoo-web-data:
+  odoo-db-data:
