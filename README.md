@@ -27,7 +27,7 @@ proyecto-odoo/
 * **Odoo Community Edition (LGPLv3):** Uso 100% gratuito y legal para desarrollo, modificación y despliegue.
 * **Sincronización Código vs. Base de Datos:** 
   * Todo código en `./addons` se sincroniza en tiempo real con `/mnt/extra-addons` dentro del contenedor.
-  * Todos los cambios realizados desde la interfaz web (registros, vistas editadas, automatizaciones) se almacenan en PostgreSQL y se exportan automáticamente a `db_dump/init.sql` antes de cada `git commit`.
+  * Todos los cambios realizados en la base de datos desde Odoo (registros, vistas editadas, automatizaciones) deben documentarse primero en `bitacora.md`. Así, al hacer `git add` y `git commit` sobre `bitacora.md`, el hook `pre-commit` exporta automáticamente los cambios de PostgreSQL a `db_dump/init.sql` y los guarda en el mismo commit.
 
 ---
 
@@ -151,24 +151,28 @@ echo "Hook pre-commit instalado y activado correctamente."
 Este es el ciclo completo desde que creas o modificas un módulo en `addons/` hasta que los cambios en código **y** en base de datos quedan publicados en GitHub.
 
 ```text
-[1. Crear/Editar módulo en ./addons]
+[1. Crear/Editar módulo en ./addons o hacer cambios en Odoo]
                │
                ▼
-[2. Instalar/Actualizar módulo en contenedor Odoo]
+[2. Instalar/Actualizar módulo en contenedor Odoo (si aplica)]
    (Actualiza tablas, vistas y registros en PostgreSQL)
                │
                ▼
-[3. Ejecutar git add & git commit]
+[3. Documentar los cambios de la base de datos en bitacora.md]
+   (Asegura un registro histórico y genera un cambio rastreable)
                │
                ▼
-[4. Hook pre-commit se dispara automáticamente]
+[4. Ejecutar git add & git commit]
+               │
+               ▼
+[5. Hook pre-commit se dispara automáticamente]
    ├── Ejecuta pg_dump dentro del contenedor 'db'
    ├── Sobrescribe db_dump/init.sql
    └── Ejecuta git add db_dump/init.sql
                │
                ▼
-[5. Ejecutar git push]
-   └── Sube código del módulo + init.sql actualizado a GitHub
+[6. Ejecutar git push]
+   └── Sube código, bitacora.md + init.sql actualizado a GitHub
 ```
 
 ### Paso a paso manual:

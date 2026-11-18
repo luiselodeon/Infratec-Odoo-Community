@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict WUFevujRVIrNKktLqWvh5F98ENhdga6OiKnMRSPR1rCHDIr1BfIGkAF0A6Y1xli
+\restrict dbwdcpKfElERcwXsaDGSLc3DJaka6UADxX2UIDZHlDHR65G7TPL3NGIuBz62tDy
 
 -- Dumped from database version 16.11 (Debian 16.11-1.pgdg13+1)
 -- Dumped by pg_dump version 16.11 (Debian 16.11-1.pgdg13+1)
@@ -64180,7 +64180,6 @@ COPY public.ir_cron (id, ir_actions_server_id, user_id, interval_number, priorit
 23	353	1	1	5	0	1	1	Calendar: Event Reminder	days	t	2026-11-19 03:15:44	2026-11-18 03:16:12	\N	2026-11-18 03:15:42.349554	2026-11-18 03:15:42.349554
 11	140	1	1	5	0	1	1	Discuss: users settings unmute	days	t	2026-11-19 03:12:01	2026-11-18 03:13:12	\N	2026-11-18 03:11:57.824942	2026-11-18 03:11:57.824942
 2	36	1	1	8	0	1	1	Base: Portal Users Deletion	days	t	2026-11-19 03:10:52	2026-11-18 03:11:12	\N	2026-11-18 03:10:46.599205	2026-11-18 03:10:46.599205
-26	394	1	1	5	0	1	1	CRM: enrich leads (IAP)	hours	t	2026-11-18 04:15:47	2026-11-18 03:16:12	\N	2026-11-18 03:15:47.239096	2026-11-18 03:15:47.239096
 4	133	1	1	1000	0	1	1	Publisher: Update Notification	weeks	t	2026-11-25 03:12:01	\N	\N	2026-11-18 03:11:57.824942	2026-11-18 03:11:57.824942
 6	135	1	5	5	0	1	1	Mail: Fetchmail Service	minutes	f	2026-11-18 03:12:01	\N	\N	2026-11-18 03:11:57.824942	2026-11-18 03:11:57.824942
 27	400	1	1	5	0	1	1	Procurement: run scheduler	days	t	2026-11-19 04:04:51	2026-11-18 04:05:51	\N	2026-11-18 04:04:48.085681	2026-11-18 04:04:48.085681
@@ -64203,6 +64202,7 @@ COPY public.ir_cron (id, ir_actions_server_id, user_id, interval_number, priorit
 13	201	1	1	6	0	1	1	Partner Autocomplete: Sync with remote DB	hours	t	2026-11-18 05:12:07	2026-11-18 04:12:52	\N	2026-11-18 03:12:07.71281	2026-11-18 03:12:07.71281
 24	359	1	1	5	0	1	1	Predictive Lead Scoring: Recompute Automated Probabilities	days	f	2026-11-18 03:15:46	\N	\N	2026-11-18 03:15:45.061639	2026-11-18 03:15:45.061639
 25	362	1	1	5	0	1	1	CRM: Lead Assignment	days	f	2026-11-18 03:15:46	\N	\N	2026-11-18 03:15:45.061639	2026-11-18 03:15:45.061639
+26	394	1	1	5	0	1	1	CRM: enrich leads (IAP)	hours	t	2026-11-18 05:15:47	2026-11-18 04:15:51	\N	2026-11-18 03:15:47.239096	2026-11-18 03:15:47.239096
 \.
 
 
@@ -64239,6 +64239,7 @@ COPY public.ir_cron_progress (id, cron_id, remaining, done, timed_out_counter, c
 26	15	0	0	0	1	1	\N	2026-11-18 04:12:52.594821	2026-11-18 04:12:52.598853
 27	3	0	0	0	1	1	\N	2026-11-18 04:12:52.61682	2026-11-18 04:12:52.620662
 28	13	0	0	0	1	1	\N	2026-11-18 04:12:52.636809	2026-11-18 04:12:52.640628
+29	26	0	0	0	1	1	\N	2026-11-18 04:15:51.416151	2026-11-18 04:15:51.422145
 \.
 
 
@@ -110317,7 +110318,7 @@ SELECT pg_catalog.setval('public.ir_cron_id_seq', 27, true);
 -- Name: ir_cron_progress_id_seq; Type: SEQUENCE SET; Schema: public; Owner: odoo
 --
 
-SELECT pg_catalog.setval('public.ir_cron_progress_id_seq', 28, true);
+SELECT pg_catalog.setval('public.ir_cron_progress_id_seq', 29, true);
 
 
 --
@@ -136317,5 +136318,5 @@ GRANT ALL ON SCHEMA public TO PUBLIC;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict WUFevujRVIrNKktLqWvh5F98ENhdga6OiKnMRSPR1rCHDIr1BfIGkAF0A6Y1xli
+\unrestrict dbwdcpKfElERcwXsaDGSLc3DJaka6UADxX2UIDZHlDHR65G7TPL3NGIuBz62tDy
 
