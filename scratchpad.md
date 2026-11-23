@@ -1,6 +1,6 @@
 <!-- context-sync
-last_synced_commit: 587224ef4d376e442f57ebe416168b9a15ba4fac
-last_synced_at: 2026-11-18T04:42:36+00:00
+last_synced_commit: de79d4a1d729c49f27f55a3c94049b4390c78c91
+last_synced_at: 2026-11-23T00:39:59+00:00
 generated_by: context-architect-gemini
 -->
 # Scratchpad - Infratec Odoo Community
@@ -11,10 +11,10 @@ Living architecture notes for Gemini and humans. Updated on every structural cha
 Local containerized ERP workspace for **Infratech Soluciones (Infratec)** (Universidad Anáhuac Querétaro — *Implementación de Sistemas Integrados*). Supports sales, installation, and preventive/corrective maintenance of HVAC, electrical, and industrial machinery across three revenue streams: equipment sales, on-site labor, and spare parts. While the original functional evaluation ran on Odoo Online (Enterprise), this repository provides a free **Odoo 18 Community Edition** stack to build and version equivalent modules and seed data locally.
 
 ## Stack
-- Runtime / ERP: Odoo 18.0 Community Edition (Docker image `odoo:18.0`, Python + XML + CSV addons)
+- Runtime / ERP: Odoo 18.0 Community Edition (Docker image `odoo:18.0`, Python + XML + CSV addons) + live Odoo instance (`Infratech Soluciones`) managed via the **Infratec MCP server** (`ai_tool_*`)
 - Database: PostgreSQL 16 (Docker image `postgres:16`, DB `infratec`, user `odoo`)
 - Containerization: Docker Compose (`docker-compose.yml`) with named volumes `odoo-web-data` and `odoo-db-data`
-- Tooling / automation: local `.git/hooks/pre-commit` SQL dump hook, `save-db.sh`, `.gitattributes` LF normalization (no CI or linter configured yet)
+- Tooling / automation: **Infratec MCP server** (`ai_tool_mcp_retrieve_initial_context`, `ai_tool_search`, `ai_tool_get_fields`, `ai_tool_get_models`, `ai_tool_read_group`, `ai_tool_create_records`, `ai_tool_update_records`), local `.git/hooks/pre-commit` SQL dump hook, `save-db.sh`, `.gitattributes` LF normalization (no CI or linter configured yet)
 
 ## Module map
 | Path | Responsibility | Depends on | Notes |
@@ -23,8 +23,9 @@ Local containerized ERP workspace for **Infratech Soluciones (Infratec)** (Unive
 | `config/` | Odoo server config (`config/odoo.conf`) | `docker-compose.yml` | Rule `.gemini/rules/docker-and-config.md` |
 | `db_dump/` | Shared PostgreSQL snapshot (`db_dump/init.sql`) | `db` container | ~20.6 MB generated file; rule `.gemini/rules/database-dump.md` |
 | `info/` | ERP evaluation report and `info/hallazgos.md` | none | Static functional reference (moved from root) |
+| `scripts_restauracion/` | Interconnected CSV files + guide for manual Odoo Online web import | `info/hallazgos.md` | Baseline seed data complemented by live Infratec MCP server mutations |
 | `save-db.sh` | One-command DB dump + Git commit/push script | `db` container, Git | Rule `.gemini/rules/shell-scripts.md`; has known DB name bug |
-| `bitacora.md` | Human-readable DB modification log | none | Update on persistent DB changes |
+| `info/bitacora.md` | Human-readable DB modification log | none | Moved from root; update on persistent DB changes |
 
 ## Data flow & contracts
 End-to-end ERP business flow targeted by Infratec:
@@ -32,13 +33,15 @@ End-to-end ERP business flow targeted by Infratec:
 Client -> Ticket / Request -> Diagnosis -> Quotation -> Technician Assignment -> On-site Visit -> Spare Parts -> Service Closure -> Invoicing (CFDI 4.0)
 ```
 
-Two synchronization paths into PostgreSQL:
+Three synchronization / operational paths:
 ```text
-Standard apps (Odoo Web UI)  --> PostgreSQL volume (odoo-db-data) --[pg_dump / save-db.sh]--> db_dump/init.sql --> Git
-Custom modules (addons/)     --[odoo -i / -u]--> PostgreSQL       --[pre-commit / pg_dump]--> db_dump/init.sql + addons/ --> Git
+Live MCP Operations (Infratec MCP) --[ai_tool_*]--> Active Infratech Soluciones Odoo DB (CRM, Projects, Tasks, Timesheets, Purchases, Invoicing)
+Standard apps (Odoo Web UI)        --> PostgreSQL volume (odoo-db-data) --[pg_dump / save-db.sh]--> db_dump/init.sql --> Git
+Custom modules (addons/)           --[odoo -i / -u]--> PostgreSQL       --[pre-commit / pg_dump]--> db_dump/init.sql + addons/ --> Git
 ```
 
 ## Entry points
+- `Infratec MCP server` - Primary operational interface (`ai_tool_*`) for querying and mutating live Odoo records (`crm.lead`, `project.project`, `project.task`, `account.analytic.line`, `purchase.order`, `account.move`)
 - `docker-compose.yml` - Starts `web` (`http://localhost:8069`) and `db` (PostgreSQL 16, auto-loads `db_dump/init.sql` on fresh volume)
 - `config/odoo.conf` - Configures extra addons path (/mnt/extra-addons), DB connection host/port/user, and master password key
 - `.git/hooks/pre-commit` - Auto-exports `db_dump/init.sql` when `db` is running and Git has staged changes
@@ -60,11 +63,15 @@ Custom modules (addons/)     --[odoo -i / -u]--> PostgreSQL       --[pre-commit 
 - **Enterprise vs. Community gap:** Odoo 18 Community omits native Odoo Studio, Helpdesk, Planning / Field Service, and Enterprise Accounting evaluated in `info/hallazgos.md`; replicating them requires custom modules in `addons/` or approved OCA modules.
 - **Local dev credentials in tracked files:** `docker-compose.yml`, `config/odoo.conf`, and `README.md` contain academic local credentials (`POSTGRES_PASSWORD`, `PASSWORD`, `admin_passwd`, `db_password`). Do not copy values into context files or reuse them in production.
 - **No Odoo module file-type rule yet:** `addons/` is currently empty, so module-file globs would be stale. Create and wire an Odoo module rule inside `.gemini/rules/` once the first Python or XML module lands in `addons/`.
+- **Infratec MCP server & CSV decimal-scaling pitfalls:** Calling `ai_tool_mcp_retrieve_initial_context` once at the start of every conversation is mandatory before other MCP calls. Readonly workflow fields (`state` on `purchase.order` and `account.move`) cannot be mutated directly via `ai_tool_update_records`, and prior CSV imports with mismatched thousand/decimal separators scaled several legacy `sale.order` (`S00001`–`S00012`) and `product.product` (`IDs 2–22`) prices by ×100 (`P00001`, `P00002`, and customer invoice ID 1 were normalized via MCP).
 
 ## Open questions / assumptions
 - No custom HTTP or REST API exists yet (API design standard intentionally omitted; add via SYNC if custom controllers are introduced).
-- Decide whether to fix `save-db.sh` (`odoo_escolar` -> `infratec`), update `README.md` links to `info/`, and add a root `.gitignore` (for local Gemini env files, Python caches, etc.).
+- Decide whether to fix `save-db.sh` (`odoo_escolar` -> `infratec`), update `README.md` links to `info/`, and expand `.gitignore` (for local Gemini env files, Python caches, etc.).
+- Decide whether to normalize the ×100 decimal-scaled legacy prices on `sale.order` (`S00001`–`S00012`) and base `product.product` (`IDs 2–22`) via the Infratec MCP server.
 
 ## Change log
 <!-- newest first; keep ~15 entries, fold older ones into "Earlier history" -->
+- 2026-11-22: Documented live ERP management via the Infratec MCP server (`ai_tool_*`) across `GEMINI.md`, `standards/`, `scratchpad.md`, and `info/bitacora.md` (moved from root); added `.gitignore` for `.env`; populated tasks, timesheets, CRM leads, purchase orders (`P00001`–`P00010`), and customer/vendor invoices (`account.move` IDs 1–13) via MCP.
+- 2026-11-22: Added `scripts_restauracion/` with 13 interconnected CSV files and `00_GUIA_IMPORTACION_ODOO_ONLINE.md` for manual Odoo Online restoration.
 - 2026-11-17: Initial Gemini context architecture created (`GEMINI.md`, `addons/GEMINI.md`, 5 standards, 3 wired rules, `scratchpad.md`).

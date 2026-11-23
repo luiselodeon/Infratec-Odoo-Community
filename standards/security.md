@@ -11,7 +11,7 @@
 
 ## Observed in repo
 - Local academic/dev credentials are stored in `docker-compose.yml` (`POSTGRES_PASSWORD`, `PASSWORD`), `config/odoo.conf` (`admin_passwd`, `db_password`), and `README.md`. Treat them as local-only development values and never mirror their values into context files.
-- No `.gitignore` file currently exists at the repository root.
+- A root `.gitignore` exists and currently ignores `.env` (local Gemini env files and Python caches are not yet listed).
 
 ## Verification
 Check `git diff` before staging to ensure no secrets were added to context files and every new `addons/` model declares `ir.model.access.csv`.

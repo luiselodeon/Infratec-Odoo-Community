@@ -12,6 +12,7 @@
 ## Observed in repo
 - PostgreSQL 16 runs in service `db` (`POSTGRES_DB=infratec`, `POSTGRES_USER=odoo`) and mounts `db_dump/init.sql` into `/docker-entrypoint-initdb.d/init.sql` for first-boot initialization.
 - `db_dump/init.sql` is ~20.6 MB and versioned in Git as the shared database snapshot.
+- Live operational records for **Infratech Soluciones** (CRM opportunities, projects, tasks, employee timesheets, purchase orders, and customer/vendor invoices) are actively queried and mutated through the **Infratec MCP server** (`ai_tool_mcp_retrieve_initial_context`, `ai_tool_search`, `ai_tool_get_fields`, `ai_tool_create_records`, `ai_tool_update_records`), which enforces Odoo ORM field dependencies and confirmation prompts without raw SQL.
 
 ## Verification
 ```bash

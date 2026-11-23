@@ -21,7 +21,7 @@ docker compose exec web odoo -d infratec --test-enable --test-tags /<module> --s
 - **Seed Modules (data-only preloading):** include an empty `__init__.py`, a `__manifest__.py` declaring `depends` on the target standard Odoo apps and listing data files, and XML records wrapped in `<data noupdate="1">` with stable external IDs (or model-named CSV files for bulk imports).
 - **Discovering technical names:** enable Developer Mode in Odoo web (Ajustes -> Activar el modo desarrollador) to inspect exact `model` and `field` names before writing XML or Python.
 - **External modules:** ask the user before adding third-party or OCA addons; if an external module is copied into `addons/`, delete any nested `.git` directory inside it so Git tracks its files instead of creating a broken submodule.
-- **Sync after install:** export `db_dump/init.sql` and update `bitacora.md` whenever installing or upgrading a module changes database state.
+- **Sync after install:** export `db_dump/init.sql` and update `info/bitacora.md` whenever installing or upgrading a module changes database state.
 
 ## Standards
 @../standards/code-style.md

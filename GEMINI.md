@@ -3,7 +3,7 @@
 Containerized **Odoo 18 Community Edition** + **PostgreSQL 16** ERP environment for **Infratech Soluciones (Infratec)** (HVAC, electrical, and industrial equipment sales, installation, and maintenance). Built for an academic ERP implementation project with Git-versioned custom modules (`addons/`) and shared PostgreSQL snapshots (`db_dump/init.sql`).
 
 ## Architecture
-Two Docker Compose services (`docker-compose.yml`): `web` (`odoo:18.0` on `http://localhost:8069`) and `db` (`postgres:16`, database `infratec`). Standard Odoo apps activated in the web UI write directly to PostgreSQL volumes (`Web -> DB`), whereas custom modules in `addons/` load into PostgreSQL via Odoo CLI (`Code -> DB`). Full domain context, Enterprise-vs-Community gaps, and hazards live in `scratchpad.md` and `info/hallazgos.md`.
+Two Docker Compose services (`docker-compose.yml`): `web` (`odoo:18.0` on `http://localhost:8069`) and `db` (`postgres:16`, database `infratec`). Standard Odoo apps activated in the web UI write directly to PostgreSQL volumes (`Web -> DB`), whereas custom modules in `addons/` load into PostgreSQL via Odoo CLI (`Code -> DB`). Live ERP operations (CRM leads, projects, tasks, timesheets, purchase orders, and customer/vendor invoices) are currently managed directly via the **Infratec MCP server** (`ai_tool_*` connected to the active **Infratech Soluciones** Odoo instance), with `scripts_restauracion/` serving as the versioned CSV baseline. Full domain context, Enterprise-vs-Community gaps, and hazards live in `scratchpad.md` and `info/hallazgos.md`.
 
 ## Commands
 - Start stack: `docker compose up -d`
@@ -18,9 +18,10 @@ Two Docker Compose services (`docker-compose.yml`): `web` (`odoo:18.0` on `http:
 - `config/` - Odoo runtime configuration (`config/odoo.conf`)
 - `db_dump/` - Git-versioned PostgreSQL snapshot (`db_dump/init.sql`, generated via `pg_dump`)
 - `info/` - ERP evaluation report and functional findings (`info/hallazgos.md`, read-only reference)
+- `scripts_restauracion/` - Interconnected CSV import files and guide for restoring Infratec data into Odoo Online / Web UI
 - `docker-compose.yml` - Local Odoo 18 + PostgreSQL 16 stack definition
 - `save-db.sh` - Helper script to export DB snapshot and commit changes
-- `bitacora.md` - Change log of database modifications
+- `info/bitacora.md` - Change log of database modifications (moved from root `bitacora.md`)
 - `README.md` - Setup, local access details, Docker-Git sync guide, and Seed Module walkthrough
 
 ## Standards (repo-wide)
