@@ -1,0 +1,4 @@
+id,name,project_id
+task_gestion_inventarios,Gestión de Inventarios,Interno
+task_facturacion_cierre,Facturación y Cierre de Órdenes,Interno
+task_mantenimiento_preventivo,Mantenimiento Preventivo,Servicio externo

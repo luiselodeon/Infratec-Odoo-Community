@@ -1,0 +1,4 @@
+id,name,move_type,partner_id/id,invoice_date,invoice_origin,invoice_payment_term_id,l10n_mx_edi_usage,l10n_mx_edi_payment_policy,invoice_line_ids/product_id,invoice_line_ids/name,invoice_line_ids/quantity,invoice_line_ids/product_uom_id,invoice_line_ids/price_unit
+inv_2026_00001,INV/2026/00001,out_invoice,partner_frigorificos,2026-09-23,S00012,Pago inmediato,G03,PUE,[SER-DIAG-001] Diagnóstico técnico en sitio,[SER-DIAG-001] Diagnóstico técnico en sitio,1.00,Unidades,850.00
+,,,,,,,,,[SRV-TRASLADO] Cargos por traslado,[SRV-TRASLADO] Cargos por traslado (zona metropolitana de Querétaro),1.00,Unidades,450.00
+,,,,,,,,,[SRV-EXT-001] Servicio externo,Servicio externo,0.25,Horas,650.00

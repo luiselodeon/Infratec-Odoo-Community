@@ -1,0 +1,11 @@
+id,name,company_type,parent_id/id,street,zip,city,state_id,country_id,phone,email,function,customer_rank,supplier_rank,property_payment_term_id
+partner_mariana_solis,Mariana Solís,person,comp_el_fogon,Av. Constituyentes 410,76030,Querétaro,Querétaro,México,+52 442 215 1002,mariana.solis@elfogon.com.mx,Gerente de Operaciones,1,0,30 días
+partner_gerardo_ortiz,Gerardo Ortiz,person,comp_quinta_real,Calle 5 de Mayo 88,76000,Querétaro,Querétaro,México,+52 442 212 3410,gerardo.ortiz@quintareal.com.mx,Jefe de Mantenimiento,1,0,Pago inmediato
+partner_valeria_garza,Arq. Valeria Garza,person,comp_torre_nova,Blvd. Bernardo Quintana 7001,76090,Querétaro,Querétaro,México,+52 442 290 4512,valeria.garza@torrenova.mx,Directora de Facility Management,1,0,30 días
+partner_patricia_cuevas,Patricia Cuevas,person,comp_san_jose,Carr. Querétaro-San Luis Potosí Km 14,76220,Querétaro,Querétaro,México,+52 442 248 7715,patricia.cuevas@panificadorasanjose.mx,Coordinadora de Planta,1,0,30 días
+partner_jorge_hernandez,Jorge Hernández,person,comp_la_canasta,Av. Tecnológico 320,76010,Querétaro,Querétaro,México,+52 442 216 8895,jorge.hernandez@lacanasta.com.mx,Supervisor de Refrigeración,1,0,30 días
+partner_carlos_mendoza,Ing. Carlos Mendoza,person,comp_hosp_metro,Prol. Zaragoza 915,76177,Querétaro,Querétaro,México,+52 55 4123 8901,carlos.mendoza@hospitalmetropolitano.mx,Jefe de Ingeniería Biomédica y HVAC,1,0,30 días
+partner_fernando_rivas,Lic. Fernando Rivas,person,comp_planta_qro,Parque Industrial Benito Juárez Lote 18,76120,Querétaro,Querétaro,México,+52 442 217 6545,fernando.rivas@manufactureraqro.mx,Gerente de Compras e Infraestructura,1,0,30 días
+partner_claudia_vazquez,Dra. Claudia Vázquez,person,comp_lab_biosa,Parque Industrial El Marqués Av. Norte 45,76246,El Marqués,Querétaro,México,+52 442 253 9110,claudia.vazquez@biosalab.com.mx,Directora de Planta y Cuartos Limpios,1,0,30 días
+partner_roberto_tellez,Ing. Roberto Téllez,person,comp_almacenes_norte,Autopista México-Querétaro Km 198,76240,El Marqués,Querétaro,México,+52 442 277 3310,roberto.tellez@almacenesdelnorte.mx,Gerente de Mantenimiento Industrial,1,0,30 días
+partner_marco_saldana,Ing. Marco Saldaña,person,comp_impresora_bajio,Av. 5 de Febrero 1325,76130,Querétaro,Querétaro,México,+52 442 218 5525,marco.saldana@textildelbajio.mx,Jefe de Ingeniería Electromecánica,1,0,30 días

@@ -1,0 +1,27 @@
+id,name,partner_id/id,date_order,payment_term_id,opportunity_id/id,l10n_mx_edi_usage,order_line/product_id,order_line/name,order_line/product_uom_qty,order_line/product_uom_id,order_line/price_unit
+so_s00001,S00001,partner_carlos_mendoza,2026-09-20 10:00:00,30 días,crm_opp_06,G03,[SER-INST-AA-001] Instalación de aire acondicionado,[SER-INST-AA-001] Instalación de aire acondicionado (Quirófanos y UMA),25.00,Unidades,15000.00
+,,,,,,,[SER-INST-ELEC-001] Instalación eléctrica especializada,[SER-INST-ELEC-001] Instalación eléctrica especializada (Tableros hospitalarios),6.00,Unidades,12500.00
+so_s00002,S00002,partner_mariana_solis,2026-09-20 11:15:00,30 días,crm_opp_01,G03,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC sucursales,35.00,Unidades,4800.00
+,,,,,,,[CONS-HVAC-001] Filtro HVAC 20x20,[CONS-HVAC-001] Filtro HVAC 20x20,50.00,Unidades,240.00
+,,,,,,,[CONS-HVAC-002] Kit de limpieza HVAC,[CONS-HVAC-002] Kit de limpieza HVAC,10.00,Unidades,410.00
+so_s00003,S00003,partner_fernando_rivas,2026-09-21 09:30:00,30 días,crm_opp_07,G03,[SER-INST-ELEC-001] Instalación eléctrica especializada,[SER-INST-ELEC-001] Instalación eléctrica especializada en nave industrial,5.00,Unidades,12500.00
+,,,,,,,[SER-MO-001] Mano de obra técnica especializada,[SER-MO-001] Mano de obra técnica especializada (50 horas),50.00,Horas,650.00
+so_s00004,S00004,partner_valeria_garza,2026-09-21 12:00:00,30 días,crm_opp_03,G03,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC Chiller Torre A,14.00,Unidades,4800.00
+,,,,,,,[SER-DIAG-001] Diagnóstico técnico en sitio,[SER-DIAG-001] Diagnóstico técnico en sitio,5.00,Unidades,850.00
+so_s00005,S00005,partner_roberto_tellez,2026-09-21 15:20:00,30 días,crm_opp_09,G03,[SER-INST-AA-001] Instalación de aire acondicionado,[SER-INST-AA-001] Instalación de aire acondicionado Naves 1-4,30.00,Unidades,15000.00
+,,,,,,,[SER-INST-ELEC-001] Instalación eléctrica especializada,[SER-INST-ELEC-001] Instalación eléctrica especializada y tableros ATS,13.00,Unidades,12500.00
+,,,,,,,[SRV-TRASLADO] Cargos por traslado,[SRV-TRASLADO] Cargos por traslado cuadrillas,15.00,Unidades,450.00
+,,,,,,,[REF-HVAC-004] Termostato digital,[REF-HVAC-004] Termostato digital,1.00,Unidades,750.00
+so_s00006,S00006,partner_patricia_cuevas,2026-09-22 09:10:00,30 días,crm_opp_04,G03,[SER-INST-ELEC-001] Instalación eléctrica especializada,[SER-INST-ELEC-001] Instalación eléctrica especializada Línea 2,8.00,Unidades,12500.00
+,,,,,,,[SER-INST-AA-001] Instalación de aire acondicionado,[SER-INST-AA-001] Instalación de aire acondicionado y extracción,2.00,Unidades,15000.00
+so_s00007,S00007,partner_jorge_hernandez,2026-09-22 10:40:00,30 días,crm_opp_05,G03,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC cuartos fríos,22.00,Unidades,4800.00
+,,,,,,,[REF-HVAC-003] Sensor de temperatura,[REF-HVAC-003] Sensor de temperatura,15.00,Unidades,560.00
+so_s00008,S00008,partner_claudia_vazquez,2026-09-22 13:00:00,30 días,crm_opp_08,G03,[SER-INST-AA-001] Instalación de aire acondicionado,[SER-INST-AA-001] Instalación de aire acondicionado Cuartos Limpios,15.00,Unidades,15000.00
+,,,,,,,[SER-INST-ELEC-001] Instalación eléctrica especializada,[SER-INST-ELEC-001] Instalación eléctrica especializada,4.00,Unidades,12500.00
+,,,,,,,[REF-HVAC-004] Termostato digital,[REF-HVAC-004] Termostato digital,4.00,Unidades,1250.00
+so_s00009,S00009,partner_gerardo_ortiz,2026-09-22 16:00:00,Pago inmediato,crm_opp_02,G03,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC,[SER-MANT-HVAC-001] Mantenimiento preventivo HVAC Suites,10.00,Unidades,4800.00
+so_s00010,S00010,partner_marco_saldana,2026-09-23 08:45:00,30 días,crm_opp_10,G03,[SER-INST-ELEC-001] Instalación eléctrica especializada,[SER-INST-ELEC-001] Instalación eléctrica especializada área de teñido,12.00,Unidades,12500.00
+,,,,,,,[SER-INST-AA-001] Instalación de aire acondicionado,[SER-INST-AA-001] Instalación de aire acondicionado industrial,4.00,Unidades,15000.00
+so_s00012,S00012,partner_frigorificos,2026-09-23 12:30:00,Pago inmediato,,G03,[SER-DIAG-001] Diagnóstico técnico en sitio,[SER-DIAG-001] Diagnóstico técnico en sitio,1.00,Unidades,850.00
+,,,,,,,[SRV-TRASLADO] Cargos por traslado,[SRV-TRASLADO] Cargos por traslado (zona metropolitana de Querétaro),1.00,Unidades,450.00
+,,,,,,,[SRV-EXT-001] Servicio externo,Servicio externo,0.25,Horas,650.00

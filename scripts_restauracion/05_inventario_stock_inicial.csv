@@ -1,0 +1,15 @@
+id,location_id,product_id,inventory_quantity,inventory_date
+quant_banda_a42,WH/Existencias,[REF-MEC-001] Banda de transmisión A-42,4,2026-09-22
+quant_cable_10awg,WH/Existencias,[MAT-ELEC-001] Cable eléctrico industrial 10 AWG,35,2026-09-22
+quant_cable_12awg,WH/Existencias,[MAT-ELEC-002] Cable eléctrico industrial 12 AWG,50,2026-09-22
+quant_contactor_32a,WH/Existencias,[REF-ELEC-001] Contactor eléctrico 32A,5,2026-09-22
+quant_filtro_hvac_20x20,WH/Existencias,[CONS-HVAC-001] Filtro HVAC 20x20,8,2026-09-22
+quant_fusible_30a,WH/Existencias,[REF-ELEC-002] Fusible industrial 30A,10,2026-09-22
+quant_interruptor_40a,WH/Existencias,[REF-ELEC-003] Interruptor termomagnético 40A,6,2026-09-22
+quant_kit_limpieza_hvac,WH/Existencias,[CONS-HVAC-002] Kit de limpieza HVAC,5,2026-09-22
+quant_lubricante_1l,WH/Existencias,[CONS-IND-001] Lubricante industrial 1L,7,2026-09-22
+quant_motor_1_4,WH/Existencias,[REF-HVAC-001] Motor de ventilador 1/4 HP,2,2026-09-22
+quant_relevador_termico,WH/Existencias,[REF-HVAC-002] Relevador térmico,3,2026-09-22
+quant_rodamiento_6204,WH/Existencias,[REF-MEC-002] Rodamiento industrial 6204,6,2026-09-22
+quant_sensor_temp,WH/Existencias,[REF-HVAC-003] Sensor de temperatura,4,2026-09-22
+quant_termostato_dig,WH/Existencias,[REF-HVAC-004] Termostato digital,3,2026-09-22

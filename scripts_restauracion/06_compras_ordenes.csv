@@ -1,0 +1,6 @@
+id,name,partner_id/id,partner_ref,date_order,date_planned,payment_term_id,order_line/product_id,order_line/name,order_line/product_qty,order_line/product_uom_id,order_line/price_unit,x_studio_urgencia_de_compra,x_studio_motivo_de_compra,x_studio_area_solicitante,x_studio_tipo_de_material,x_studio_fecha_requerida,x_studio_compra_por_stock_critico
+po_p00001,P00001,partner_prov_rib,FAC-RIB-9821,2026-09-22 09:00:00,2026-09-22 14:00:00,30 días,[REF-HVAC-001] Motor de ventilador 1/4 HP,[REF-HVAC-001] Motor de ventilador 1/4 HP,5.00,Unidades,1250.00,Alta,Reabastecimiento de refacciones críticas para servicios de mantenimiento preventivo y correctivo.,Mantenimiento,HVAC,2026-09-25,1
+,,,,,,,[REF-HVAC-002] Relevador térmico,[REF-HVAC-002] Relevador térmico,10.00,Unidades,420.00,,,,,,
+,,,,,,,[REF-HVAC-004] Termostato digital,[REF-HVAC-004] Termostato digital,5.00,Unidades,650.00,,,,,,
+po_p00002,P00002,partner_prov_rib,COT-RIB-9845,2026-09-23 11:30:00,2026-09-25 12:00:00,30 días,[REF-HVAC-001] Motor de ventilador 1/4 HP,[REF-HVAC-001] Motor de ventilador 1/4 HP (Reemplazo urgente en campo),2.00,Unidades,1250.00,Alta,Reemplazo urgente de motor en campo detectado durante diagnóstico técnico.,Mantenimiento,Consumible,2026-09-25,1
+,,,,,,,[CONS-HVAC-002] Kit de limpieza HVAC,[CONS-HVAC-002] Kit de limpieza HVAC,3.00,Unidades,220.00,,,,,,

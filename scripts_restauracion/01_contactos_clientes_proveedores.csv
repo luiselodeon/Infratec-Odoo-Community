@@ -1,0 +1,13 @@
+id,name,company_type,street,zip,city,state_id,country_id,vat,phone,email,customer_rank,supplier_rank,property_payment_term_id,property_supplier_payment_term_id,l10n_mx_edi_fiscal_regime
+comp_el_fogon,Cadena de Restaurantes El Fogón,company,Av. Constituyentes 410,76030,Querétaro,Querétaro,México,CRF180512AB1,+52 442 215 1001,compras@elfogon.com.mx,1,0,30 días,,601
+comp_quinta_real,Hotel Boutique Quinta Real,company,Calle 5 de Mayo 88,76000,Querétaro,Querétaro,México,HBQ160820CD2,+52 442 212 3400,mantenimiento@quintareal.com.mx,1,0,Pago inmediato,,601
+comp_torre_nova,Edificio Corporativo Torre Nova,company,Blvd. Bernardo Quintana 7001,76090,Querétaro,Querétaro,México,ECT190115EF3,+52 442 290 4500,administracion@torrenova.mx,1,0,30 días,,601
+comp_san_jose,Panificadora Industrial San José,company,Carr. Querétaro-San Luis Potosí Km 14,76220,Querétaro,Querétaro,México,PIS140322GH4,+52 442 248 7700,planta@panificadorasanjose.mx,1,0,30 días,,601
+comp_la_canasta,Supermercados La Canasta,company,Av. Tecnológico 320,76010,Querétaro,Querétaro,México,SLC121105IJ5,+52 442 216 8890,operaciones@lacanasta.com.mx,1,0,30 días,,601
+comp_hosp_metro,Hospital Metropolitano,company,Prol. Zaragoza 915,76177,Querétaro,Querétaro,México,HME110719KL6,+52 55 4123 8900,ingenieria@hospitalmetropolitano.mx,1,0,30 días,,601
+comp_planta_qro,Planta Manufacturera Queretana,company,Parque Industrial Benito Juárez Lote 18,76120,Querétaro,Querétaro,México,PMQ150930MN7,+52 442 217 6540,compras@manufactureraqro.mx,1,0,30 días,,601
+comp_lab_biosa,Laboratorios Farmacéuticos Biosa,company,Parque Industrial El Marqués Av. Norte 45,76246,El Marqués,Querétaro,México,LFB130410OP8,+52 442 253 9100,facilities@biosalab.com.mx,1,0,30 días,,601
+comp_almacenes_norte,Centro Logístico Almacenes del Norte,company,Autopista México-Querétaro Km 198,76240,El Marqués,Querétaro,México,CLA170228QR9,+52 442 277 3300,infraestructura@almacenesdelnorte.mx,1,0,30 días,,601
+comp_impresora_bajio,Impresora Textil del Bajío,company,Av. 5 de Febrero 1325,76130,Querétaro,Querétaro,México,ITB160614ST0,+52 442 218 5520,planta@textildelbajio.mx,1,0,30 días,,601
+partner_frigorificos,FRIGORIFICOS DEL BAJIO,company,Av. de la Luz 1500,76120,Querétaro,Querétaro,México,FBA150310AAA,+52 442 210 9900,facturacion@frigorificosdelbajio.com.mx,1,0,Pago inmediato,,601
+partner_prov_rib,Refacciones Industriales del Bajío,company,Av. Industrialización 240,76140,Querétaro,Querétaro,México,RIB100425XY1,+52 442 225 4000,ventas@refaccionesdelbajio.com.mx,0,1,,30 días,601

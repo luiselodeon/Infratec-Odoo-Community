@@ -1,0 +1,7 @@
+id,name,job_title,department_id,work_email,work_phone,hourly_cost
+emp_andrea_torres,Andrea Torres,Coordinadora de Inventarios,Administración,andrea.torres@infratech.mx,+52 442 300 1001,180.00
+emp_carlos_mendoza,Carlos Mendoza,Ejecutivo de Compras y Ventas,Administración,carlos.mendoza@infratech.mx,+52 442 300 1002,200.00
+emp_jose_perez,José Pérez,Técnico de Servicio,Operaciones,jose.perez@infratech.mx,+52 442 300 1003,220.00
+emp_luis_hernandez,Luis Hernández,Técnico de Campo,Operaciones,luis.hernandez@infratech.mx,+52 442 300 1004,220.00
+emp_marco_rivas,Marco Rivas,Técnico Electromecánico,Operaciones,marco.rivas@infratech.mx,+52 442 300 1005,240.00
+emp_sofia_garza,Sofía Garza,Técnico Especialista,Research & Development,sofia.garza@infratech.mx,+52 442 300 1006,280.00

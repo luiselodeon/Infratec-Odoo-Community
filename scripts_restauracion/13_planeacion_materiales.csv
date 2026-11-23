@@ -1,0 +1,6 @@
+id,name,resource_type,role_ids,employee_id/id
+mat_01,Cámara Termográfica Industrial (Resp. Sofía Garza),material,Técnico,
+mat_02,Kit de Diagnóstico Electromecánico y Manómetros HVAC (Resp. Marco Rivas),material,Técnico,
+mat_03,Bomba de Vacío y Recuperadora de Refrigerante (Resp. Luis Hernández),material,Técnico,
+mat_04,Van de Servicio #1 (Resp. Marco Rivas),material,Técnico,
+mat_05,Van de Servicio #2,material,Técnico,

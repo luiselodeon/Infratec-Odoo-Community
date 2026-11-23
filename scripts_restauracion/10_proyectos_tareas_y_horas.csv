@@ -1,0 +1,13 @@
+id,date,project_id,task_id,employee_id/id,partner_id/id,name,unit_amount
+ts_01,2026-09-22,Interno,Gestión de Inventarios,emp_andrea_torres,,Conteo físico inicial y ajuste de 148 unidades en WH/Existencias,8.00
+ts_02,2026-10-05,Interno,Gestión de Inventarios,emp_andrea_torres,,Conciliación de recepción WH/IN/00001 (P00001) y revisión de costos,2.00
+ts_03,2026-09-23,Interno,Facturación y Cierre de Órdenes,emp_carlos_mendoza,,Integración de órdenes S00001-S00012 y validación fiscal CFDI 4.0,6.50
+ts_04,2026-10-06,Interno,Facturación y Cierre de Órdenes,emp_carlos_mendoza,,Seguimiento a órdenes de compra P00001/P00002 y cierre administrativo,2.00
+ts_05,2026-09-23,Servicio externo,Mantenimiento Preventivo,emp_jose_perez,partner_frigorificos,Instalación CONGELADOR y diagnóstico en sitio (S00012 - Servicio externo),0.25
+ts_06,2026-09-24,Servicio externo,Mantenimiento Preventivo,emp_jose_perez,partner_gerardo_ortiz,Mantenimiento preventivo fan & coil y calibración de termostatos,6.00
+ts_07,2026-09-24,Servicio externo,Mantenimiento Preventivo,emp_luis_hernandez,partner_jorge_hernandez,Revisión de cámaras de refrigeración y reemplazo de sensores de temperatura,25.50
+ts_08,2026-10-07,Servicio externo,Mantenimiento Preventivo,emp_luis_hernandez,partner_jorge_hernandez,Verificación post-servicio de presiones de succión en cuartos fríos,2.00
+ts_09,2026-09-25,Servicio externo,Mantenimiento Preventivo,emp_marco_rivas,partner_roberto_tellez,Inspección electromecánica de tableros ATS y unidades paquete Naves 1-4,42.00
+ts_10,2026-10-08,Servicio externo,Mantenimiento Preventivo,emp_marco_rivas,partner_marco_saldana,Tendido eléctrico e instalación de protecciones en área de teñido,12.00
+ts_11,2026-09-25,Servicio externo,Mantenimiento Preventivo,emp_sofia_garza,partner_carlos_mendoza,Diagnóstico termográfico en Quirófano 2 y balanceo de Chiller Torre A,30.00
+ts_12,2026-10-09,Servicio externo,Mantenimiento Preventivo,emp_sofia_garza,partner_claudia_vazquez,Calibración de presión diferencial en cuartos limpios ISO-7,12.00
